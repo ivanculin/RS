@@ -1,0 +1,25 @@
+                                                   The Jenner System               04:56 Monday, November 30, 2026     1
+
+                                                  The POWER Procedure
+                                         Two-Sample t Test for Mean Difference
+
+                                                Fixed Scenario Elements
+
+                                               Distribution        Normal
+                                               Method               Exact
+                                               Number of Sides          2
+                                               Alpha                 0.01
+                                               Mean Difference          1
+                                               Standard Deviation       1
+                                               Nominal Power          0.8
+                                               Null Difference          0
+                                               Group 1 Weight           1
+                                               Group 2 Weight           1
+
+                                                    Computed N Total
+
+                                                    Actual       N
+                                                     Power   Total
+
+                                                     0.818      52
+

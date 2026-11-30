@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_power_two_sample_total_n",
+  "source_file": "projekt4.sas",
+  "source_blob_sha": "e55b17479614118091e30a88735b488c117aeb8b",
+  "source_commit": "e318a1df2a46e9e3e979d097d31d8f1d8a0ef71c",
+  "notes": "The closing PROC POWER step of projekt4.sas, byte-identical (total N for power 0.8 at alpha 0.01); no data needed."
+}

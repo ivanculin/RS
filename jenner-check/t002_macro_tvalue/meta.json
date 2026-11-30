@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_macro_tvalue",
+  "source_file": "projekt4.sas",
+  "source_blob_sha": "e55b17479614118091e30a88735b488c117aeb8b",
+  "source_commit": "e318a1df2a46e9e3e979d097d31d8f1d8a0ef71c",
+  "notes": "The %TVALUE macro of projekt4.sas, copied unchanged, called on a small mock GEN data set standing in for the one %GENERATOR builds (2 deltas-x-samples, 8 observations per group)."
+}

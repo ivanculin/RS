@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-11-30T04:56:50.716131Z",
+  "_captured_run_id": "r_da8096ac6e1b4b5481225d64eeddd957",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC POWER 1 analysis(es)"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
