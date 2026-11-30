@@ -1,0 +1,17 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          PROC POWER;
+4          	TWOSAMPLEMEANS
+5          	TEST=DIFF
+6          	DIST=NORMAL
+7          	SIDES=2
+8          	ALPHA=0.01
+9          	MEANDIFF=1
+10         	STDDEV=1
+11         	ntotal=.
+12         	POWER=0.8;
+13         RUN;
+NOTE: PROC POWER 1 analysis(es)
+
+NOTE: PROC POWER statement used.

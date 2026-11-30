@@ -1,0 +1,84 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock input standing in for the GEN data set that %GENERATOR builds */
+4          data gen;
+5            call streaminit(22334);
+6            do delta=-2 to 2 by 2;
+7              do sampleid=1 to 2;
+8                do cc=1 to 2;
+9                  do i=1 to 8;
+10                   x = delta*(cc=1) + 2*rand("NORMAL");
+11                   output;
+12                 end;
+13               end;
+14             end;
+15           end;
+16           keep delta sampleid cc x;
+17         run;
+NOTE: DATA WORK.GEN
+
+
+NOTE: The data set WORK.GEN has 96 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+18
+19         %MACRO TVALUE(N1,N2);
+20         %LET DF=%EVAL(&N1+&N2-2);		/* stupnjevi slobode t statistike	*/
+21
+22
+23
+24         /*	T statistiku racunamo u dva koraka	*/
+25
+26         /*	Racunamo statistike koja su nam potrebne za racunanje t statistike	*/
+27         /*	Racunamo statistike odvojeno za uzorke po replikacijama */
+28
+29         PROC MEANS DATA=GEN(WHERE=(Cc=1)) NOPRINT;
+30         	VAR X;
+31         	BY DELTA SAMPLEID;
+32         	OUTPUT OUT=T_C1	MEAN=M1_X STD=STD1_X;
+33         RUN;
+34
+35         PROC MEANS DATA=GEN(WHERE=(Cc=2)) NOPRINT;
+36         	VAR X;
+37         	BY DELTA SAMPLEID;
+38         	OUTPUT OUT=T_C2	MEAN=M2_X STD=STD2_X;
+39         RUN;
+40
+41         /*	Spajamo outpute i racunamo t statistiku testa	i usoredujemo sa 	*/
+42         /*	kriticnom vrijednosti, za alfa=0.01. U varijablu rejecth0_n spremamo	*/
+43         /*	podatak (oznaka 1) ukoliko odbacujemo nultu hipotezu 							*/
+44
+45         DATA TALL;
+46         	SET T_C1;
+47         	SET T_C2;
+48
+49         	T1=TINV(0.995,&DF);
+50         	T2=TINV(0.005,&DF);/* Kriticna vrijednost	*/
+51         		TN=(M1_X-M2_X)/(SQRT((((&N1-1)*STD1_X**2+(&N2-1)*STD2_X**2)*(&N1+&N2))/((&N1+&N2-2)*&N1*&N2)));
+52         		REJECTH0=((TN GE T1) OR (TN LE T2)) ;	/*	usporedba	*/
+53         RUN;
+54         %MEND TVALUE;
+55
+56         %tvalue(8,8);
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.T_C1 has 6 observations and 6 variables.
+NOTE: PROC MEANS statement used.
+NOTE: PROC MEANS
+NOTE: Output dataset WORK.T_C2 has 6 observations and 6 variables.
+NOTE: PROC MEANS statement used.
+NOTE: DATA WORK.TALL
+
+
+NOTE: There were 6 observations read from the data set WORK.T_C1.
+NOTE: There were 6 observations read from the data set WORK.T_C2.
+NOTE: The data set WORK.TALL has 6 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+57
+58         proc print data=tall(obs=10); var delta sampleid tn rejecth0; run;
+NOTE: PROC PRINT data=WORK.TALL
+
+NOTE: PROC PRINT completed: 6 observations printed, 4 variables
